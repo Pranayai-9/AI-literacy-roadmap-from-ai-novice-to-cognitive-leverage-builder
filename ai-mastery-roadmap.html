@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mastery Roadmap — 114-Day Program</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --bg4: #252525;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e4dc;
+    --text2: #9a9590;
+    --text3: #6a6560;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+
+    /* Phase colors */
+    --c0: #7C6AF5; /* Mindset - violet */
+    --c1: #3B8BD4; /* Fluency - blue */
+    --c2: #1D9E75; /* Integration - teal */
+    --c3: #D97706; /* Compound - amber */
+    --c4: #E05C7A; /* Creative - rose */
+    --c5: #9333EA; /* Ethics - purple */
+    --c6: #059669; /* Measurement - emerald */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-brand {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-label {
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: .3rem;
+    font-weight: 500;
+  }
+
+  .brand-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .overall-progress {
+    padding: .9rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .op-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: .5rem;
+  }
+
+  .op-label strong { color: var(--text2); }
+
+  .progress-track {
+    height: 3px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #7C6AF5, #3B8BD4, #1D9E75);
+    transition: width .5s ease;
+  }
+
+  .phase-nav {
+    padding: .5rem 0;
+    flex: 1;
+  }
+
+  .phase-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: .55rem 1.25rem;
+    cursor: pointer;
+    transition: background .15s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    color: var(--text2);
+    font-family: var(--sans);
+    font-size: 13px;
+  }
+
+  .phase-nav-item:hover { background: var(--bg3); color: var(--text); }
+  .phase-nav-item.active { background: var(--bg3); color: var(--text); }
+
+  .phase-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: .5;
+    transition: opacity .15s;
+  }
+
+  .phase-nav-item.active .phase-dot,
+  .phase-nav-item:hover .phase-dot { opacity: 1; }
+
+  .phase-nav-name { flex: 1; font-weight: 400; }
+  .phase-nav-days { font-size: 11px; color: var(--text3); font-variant-numeric: tabular-nums; }
+  .phase-nav-check { font-size: 11px; color: var(--text3); }
+
+  .sidebar-footer {
+    padding: .9rem 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 3rem 3rem 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(124,106,245,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: .75rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: .75rem;
+    max-width: 600px;
+  }
+
+  .hero-title em { font-style: italic; color: var(--text2); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hstat-val {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .hstat-label {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: .25rem;
+  }
+
+  /* PHASE SECTIONS */
+  .phase-section { display: none; }
+  .phase-section.active { display: block; }
+
+  .phase-header {
+    padding: 2rem 3rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: .3rem .75rem;
+    border-radius: 20px;
+    margin-bottom: .9rem;
+  }
+
+  .phase-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: .5rem;
+  }
+
+  .phase-desc {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .phase-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .phase-meta strong { color: var(--text2); }
+
+  /* Phase progress bar */
+  .phase-prog-wrap {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .phase-prog-track {
+    flex: 1;
+    height: 3px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 280px;
+  }
+
+  .phase-prog-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width .4s ease;
+  }
+
+  .phase-prog-label {
+    font-size: 12px;
+    color: var(--text3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* WEEKS */
+  .weeks-area {
+    padding: 1.5rem 3rem 3rem;
+  }
+
+  .week-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-num {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 500;
+    min-width: 50px;
+  }
+
+  .week-theme {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .week-sub {
+    font-size: 12px;
+    color: var(--text3);
+    margin-left: auto;
+  }
+
+  /* DAY CARDS */
+  .days-list { display: flex; flex-direction: column; gap: .5rem; }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color .15s;
+  }
+
+  .day-card:hover { border-color: var(--border2); }
+  .day-card.done { border-color: rgba(5,150,105,.3); background: rgba(5,150,105,.04); }
+  .day-card.expanded { border-color: var(--border2); }
+
+  .day-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: .8rem 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-num-badge {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--mono);
+    color: var(--text3);
+    min-width: 32px;
+  }
+
+  .day-card.done .day-num-badge { color: #059669; }
+
+  .day-card-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.3;
+  }
+
+  .day-card.done .day-card-title { color: var(--text2); }
+
+  .day-tags-inline {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .tag-mini {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+
+  .day-check-btn {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border2);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+  }
+
+  .day-check-btn:hover { border-color: #059669; }
+  .day-card.done .day-check-btn {
+    background: #059669;
+    border-color: #059669;
+  }
+
+  .day-check-btn svg { display: none; }
+  .day-card.done .day-check-btn svg { display: block; }
+
+  .day-expand-icon {
+    width: 16px; height: 16px;
+    color: var(--text3);
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+
+  .day-card.expanded .day-expand-icon { transform: rotate(180deg); }
+
+  .day-detail {
+    display: none;
+    padding: 0 1rem 1rem 1rem;
+    margin-left: 46px;
+    border-top: 1px solid var(--border);
+  }
+
+  .day-card.expanded .day-detail { display: block; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: .9rem;
+  }
+
+  @media (max-width: 700px) { .detail-grid { grid-template-columns: 1fr; } }
+
+  .detail-block { }
+  .detail-block.full { grid-column: 1 / -1; }
+
+  .dl-label {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 600;
+    margin-bottom: .4rem;
+  }
+
+  .dl-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  .dl-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .dl-list li {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+    padding: .2rem 0 .2rem 1rem;
+    position: relative;
+  }
+
+  .dl-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+    font-size: 11px;
+  }
+
+  .dl-insight {
+    margin-top: .75rem;
+    padding: .65rem .85rem;
+    background: var(--bg3);
+    border-left: 2px solid;
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .day-tags-full {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: .75rem;
+  }
+
+  .tag-full {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--bg3);
+    color: var(--text3);
+    border: 1px solid var(--border);
+  }
+
+  /* REFLECTION CARDS */
+  .reflection-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .reflection-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: .6rem;
+    color: var(--text);
+  }
+
+  .reflection-card p, .reflection-card li {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  .reflection-card ul { padding-left: 1rem; margin-top: .4rem; }
+  .reflection-card ul li { margin: .25rem 0; }
+
+  /* OVERVIEW CARDS (homepage) */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    padding: 2rem 3rem;
+  }
+
+  .overview-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+
+  .overview-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .oc-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: .75rem;
+  }
+
+  .oc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .oc-title { font-size: 14px; font-weight: 600; }
+  .oc-days { font-size: 12px; color: var(--text3); margin-left: auto; }
+
+  .oc-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: .75rem;
+  }
+
+  .oc-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .oc-prog-track {
+    flex: 1;
+    height: 2px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .oc-prog-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width .4s;
+  }
+
+  .oc-prog-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* Quote */
+  .quote-block {
+    margin: 1.5rem 3rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid;
+    background: var(--bg2);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: .4rem;
+  }
+
+  .quote-attr {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  /* Print */
+  @media print {
+    .sidebar { display: none; }
+    .main { overflow: visible; }
+    .phase-section { display: block !important; }
+    .day-detail { display: block !important; }
+    body { background: white; color: black; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .hero, .phase-header, .weeks-area, .overview-grid { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-label">Science of AI Adoption</div>
+    <div class="brand-title">114-Day Mastery Roadmap</div>
+  </div>
+  <div class="overall-progress">
+    <div class="op-label"><span>Overall progress</span><strong id="overall-pct">0%</strong></div>
+    <div class="progress-track"><div class="progress-fill" id="overall-bar" style="width:0%"></div></div>
+  </div>
+  <div class="phase-nav" id="phase-nav">
+    <button class="phase-nav-item active" onclick="showSection('home',this)">
+      <span class="phase-dot" style="background:#e8e4dc"></span>
+      <span class="phase-nav-name">Overview</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p0',this)">
+      <span class="phase-dot" style="background:var(--c0)"></span>
+      <span class="phase-nav-name">Phase 0 — Mindset</span>
+      <span class="phase-nav-days" id="nav-p0">30d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p1',this)">
+      <span class="phase-dot" style="background:var(--c1)"></span>
+      <span class="phase-nav-name">Phase 1 — Tool Fluency</span>
+      <span class="phase-nav-days" id="nav-p1">21d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p2',this)">
+      <span class="phase-dot" style="background:var(--c2)"></span>
+      <span class="phase-nav-name">Phase 2 — Integration</span>
+      <span class="phase-nav-days" id="nav-p2">21d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p3',this)">
+      <span class="phase-dot" style="background:var(--c3)"></span>
+      <span class="phase-nav-name">Phase 3 — Compound Leverage</span>
+      <span class="phase-nav-days" id="nav-p3">14d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p4',this)">
+      <span class="phase-dot" style="background:var(--c4)"></span>
+      <span class="phase-nav-name">Phase 4 — Creative Mastery</span>
+      <span class="phase-nav-days" id="nav-p4">14d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p5',this)">
+      <span class="phase-dot" style="background:var(--c5)"></span>
+      <span class="phase-nav-name">Phase 5 — Ethics</span>
+      <span class="phase-nav-days" id="nav-p5">7d</span>
+    </button>
+    <button class="phase-nav-item" onclick="showSection('p6',this)">
+      <span class="phase-dot" style="background:var(--c6)"></span>
+      <span class="phase-nav-name">Phase 6 — Measurement</span>
+      <span class="phase-nav-days" id="nav-p6">7d</span>
+    </button>
+  </div>
+  <div class="sidebar-footer">
+    <div style="margin-bottom:.5rem"><strong style="color:var(--text2)">Progress saves automatically</strong></div>
+    Open this file in any browser. Your completions persist via localStorage.
+    <br><br>
+    <button onclick="resetAll()" style="font-size:11px;background:transparent;border:1px solid var(--border);color:var(--text3);padding:3px 10px;border-radius:4px;cursor:pointer;">Reset all progress</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main" id="main">
+
+<!-- HOME -->
+<section class="phase-section active" id="home">
+  <div class="hero">
+    <div class="hero-eyebrow">Science of AI Adoption · Complete Program</div>
+    <div class="hero-title">From Novice to <em>Cognitive Leverage Builder</em></div>
+    <div class="hero-sub">Seven progressive phases. 114 days of deliberate, structured practice. Each challenge is designed not to teach you AI tools — but to rewire how you think, work, and create with them.</div>
+    <div class="hero-stats">
+      <div><div class="hstat-val">114</div><div class="hstat-label">Total days</div></div>
+      <div><div class="hstat-val">7</div><div class="hstat-label">Phases</div></div>
+      <div><div class="hstat-val" id="home-done">0</div><div class="hstat-label">Days completed</div></div>
+      <div><div class="hstat-val" id="home-pct">0%</div><div class="hstat-label">Journey progress</div></div>
+    </div>
+  </div>
+
+  <div class="quote-block" style="border-color:var(--c0);margin-top:1.5rem">
+    <div class="quote-text">"Humans plus AI together actually create more meaningful work, more challenging work, more interesting work, high-productivity jobs."</div>
+    <div class="quote-attr">— Daniela Amodei, President, Anthropic</div>
+  </div>
+
+  <div class="overview-grid" id="overview-grid"></div>
+</section>
+
+<!-- PHASES (rendered by JS) -->
+<section class="phase-section" id="p0"></section>
+<section class="phase-section" id="p1"></section>
+<section class="phase-section" id="p2"></section>
+<section class="phase-section" id="p3"></section>
+<section class="phase-section" id="p4"></section>
+<section class="phase-section" id="p5"></section>
+<section class="phase-section" id="p6"></section>
+
+</main>
+
+<script>
+const PHASES = [
+  {
+    id: 'p0',
+    color: '#7C6AF5',
+    title: 'Mindset',
+    subtitle: 'Phase 0 — Foundation',
+    days: 30,
+    desc: 'Rewire the mental operating system. Before touching any tool, you must change how you see your work, your tasks, and your cognitive capabilities.',
+    quote: { text: '"The biggest barrier to AI adoption is not technical — it is the story people tell themselves about what AI is for."', attr: 'Adapted from Anthropic internal research, 2025' },
+    themes: [
+      { name: 'Week 1 — Observe', sub: 'See your work through an AI lens before acting', days: [
+        { title: 'AI Audit — Map your entire day', challenge: 'Track every task you do today, hour by hour. For each task, note: could AI have helped here? Do not act yet — just observe. This is your baseline.', actions: ['List every task performed today', 'Rate each 1 (AI can\'t help) to 5 (AI could fully handle)', 'Identify your top 3 AI-ready tasks'], insight: 'The average knowledge worker has 60–70% of daily tasks partially automatable with current AI. Most people have never looked closely enough to know this about their own work.', tags: ['Self-audit','Observation','Baseline'] },
+        { title: 'Hold a 20-minute thinking conversation with AI', challenge: 'Do not use AI to produce a deliverable. Have a genuine intellectual dialogue on a topic you are curious about. Push back, ask follow-ups, disagree. Notice how it responds.', actions: ['Choose one idea you have been curious about', 'Spend 20 min in uninterrupted dialogue', 'Write one thing it said that genuinely surprised you'], insight: 'AI is a reasoning partner, not a vending machine. The mental shift from "query tool" to "thinking partner" is the single most important upgrade available to you.', tags: ['Dialogue','Reasoning partner','Exploration'] },
+        { title: 'Write the worst prompt — then rewrite it', challenge: 'Take any task. Write the laziest, vaguest prompt you can think of. Submit it. Study the output quality carefully. Then rewrite the prompt with full context, constraints, and format requirements. Compare the two outputs.', actions: ['Write a vague prompt and submit it', 'Add: role, context, tone, format, constraints', 'Measure the quality gap — that gap is your current skill ceiling'], insight: 'Stanford HAI research found that prompt quality accounts for 30–40% of variance in LLM output quality. Prompting is a learnable communication skill, not a talent.', tags: ['Prompt engineering','Iteration','Skill-building'] },
+        { title: 'Let AI critique something you made', challenge: 'Submit a real piece of your own work — a paragraph, a code snippet, an email, a plan. Ask AI to critique it as a harsh but fair editor. Do not defend yourself. Just read the feedback carefully.', actions: ['Choose one real piece of your own work', 'Prompt: "Be a rigorous editor. What is weak, unclear, or missing?"', 'Implement at least one concrete suggestion'], insight: 'The ego resistance to AI feedback is a major mindset blocker. AI has no social agenda — it will identify what is actually weak without softening it for your feelings. Use that.', tags: ['Feedback','Ego dissolution','Editing'] },
+        { title: 'Find where AI fails — deliberately', challenge: 'Try to get AI to produce something wrong, shallow, or hallucinated. Test its limits in your specific domain. This is not mischief — it is essential calibration of trust.', actions: ['Ask 3 questions where you know the precise correct answer', 'Test factual, reasoning, and creative limits separately', 'Document 2 clear failure modes with examples'], insight: 'Knowing exactly where a tool fails is as important as knowing what it does well. Uncalibrated trust in AI is the most dangerous failure mode for practitioners.', tags: ['Verification','Trust calibration','Critical thinking'] },
+        { title: 'The second brain experiment', challenge: 'At the end of today, dump everything in your head into an AI conversation — tasks, ideas, worries, half-formed plans. Then ask it to organize, prioritize, and surface the three most critical items.', actions: ['Brain dump for 10 min — everything on your mind', 'Ask: "Organize this and surface the 3 most critical items"', 'Compare AI\'s prioritization to your own instinct'], insight: 'Cognitive offloading to external systems is a documented productivity technique. AI makes the external system interactive, which amplifies the benefit significantly.', tags: ['Cognitive offload','Prioritization','Second brain'] },
+        { title: 'Week 1 reflection — write by hand', challenge: 'No AI today. Sit with a notebook for 15 minutes. Summarize what you have learned this week about your own relationship to AI. What resistance do you feel? What excites you? Be honest.', actions: ['15 min offline journal — no screens', 'Answer: What tasks am I reluctant to delegate to AI, and why?', 'Set one clear intention for Week 2'], insight: 'Metacognition — thinking about your thinking — accelerates learning 2–3× faster than practice alone. The reflection is not optional; it is the mechanism of growth.', tags: ['Reflection','Metacognition','Integration'] }
+      ]},
+      { name: 'Week 2 — Delegate', sub: 'Build the muscle of intelligent delegation', days: [
+        { title: 'Delegate a real task completely', challenge: 'Pick one task from your Week 1 audit rated 4 or 5. Fully delegate it to AI. Do not start the task yourself first. Resist the urge to begin before AI finishes its draft.', actions: ['Delegate one full task with zero pre-work', 'Let AI produce the complete first draft', 'Edit rather than rewrite — note what percentage you changed'], insight: 'Delegation resistance is a trust-building problem. Like onboarding a new hire, you have to assign work before you can calibrate capability. Start now.', tags: ['Delegation','Trust','Workflow'] },
+        { title: 'The Feynman level test', challenge: 'Take something you are learning that you do not fully understand. Ask AI to explain it at three levels: beginner, intermediate, and expert. Notice exactly where your understanding breaks down.', actions: ['Pick a concept you only half-understand', 'Get 3-level explanation from AI', 'Identify which level exposed your knowledge gap'], insight: 'The ability to explain something simply is proof of understanding. AI exposes comprehension gaps faster than any textbook because you can ask it to keep going until you actually get it.', tags: ['Learning acceleration','Feynman method','Comprehension'] },
+        { title: 'Build your first prompt template', challenge: 'Take the best prompt you have written so far. Abstract it into a reusable template with placeholder variables such as [TOPIC], [AUDIENCE], and [FORMAT]. Save it somewhere you will actually use again.', actions: ['Identify your best prompt from the past 8 days', 'Abstract it into a reusable template with variables', 'Save it — this is Day 1 of your prompt library'], insight: 'A prompt library is a proprietary productivity asset. After 90 days of consistent building, it becomes a competitive advantage that no one can copy from you.', tags: ['Prompt library','Systems thinking','Reusability'] },
+        { title: 'The adversarial framing challenge', challenge: 'Ask AI the same complex question three different ways — neutrally, with strong framing in one direction, then with opposing framing. Observe how the output shifts. This teaches you how LLMs respond to context and how to use it with intention.', actions: ['Pick one complex question in your field', 'Ask it neutrally, then with two opposing framings', 'Document how significantly the output shifts'], insight: 'Framing effects in AI are as powerful as in human cognition. The practitioner who understands this steers outputs with precision rather than luck.', tags: ['Framing','Advanced prompting','AI psychology'] },
+        { title: 'Use AI as a tutor, not a tool', challenge: 'Instead of using AI to produce something, use it to teach you something. Pick a skill you want to develop. Ask it to design a structured 2-week micro-curriculum with daily exercises and measurable milestones.', actions: ['Name one skill you want to build this month', 'Ask AI to design a structured micro-curriculum for it', 'Critically evaluate the curriculum — edit it with your own judgment'], insight: 'AI as tutor is radically underused. The cost of on-demand expert tutoring in any subject has effectively dropped to zero. Most students still use it as a search engine.', tags: ['Learning design','Self-directed study','Curriculum building'] },
+        { title: 'The verification discipline', challenge: 'Take any AI output from this week that contained facts, statistics, or specific claims. Verify every single one against primary sources. Keep a score: accurate, off, or hallucinated?', actions: ['Select an AI output containing factual claims', 'Verify every claim against an original source', 'Record your accuracy score and the failure types'], insight: 'In a 2024 Stanford study, frontier LLMs hallucinated facts in roughly 20% of responses involving specific statistics. Verification is not paranoia — it is professional standard.', tags: ['Verification','Critical thinking','Epistemic hygiene'] },
+        { title: 'Teach someone what you have learned', challenge: 'Explain AI prompting to someone who has never tried it seriously. Walk them through one technique. Teaching forces you to articulate what you actually know — and exposes what you only think you know.', actions: ['Choose one person to teach today', 'Explain one prompting technique clearly, step by step', 'Note where your explanation broke down — that is your next learning gap'], insight: 'The protégé effect: teaching increases your own retention by roughly 90% vs passive learning (Nestojko et al., 2014). Teaching AI skills multiplies your impact across your entire network.', tags: ['Teaching','Retention','Protégé effect'] }
+      ]},
+      { name: 'Week 3 — Architect', sub: 'Move from user to designer of AI workflows', days: [
+        { title: 'Map a workflow, not a task', challenge: 'Instead of thinking about one AI-assisted task, zoom out. Map an entire workflow from input to final output. Identify every step, every handoff, every decision point. Mark which AI can own vs which you must own.', actions: ['Choose a 5+ step workflow you repeat regularly', 'Draw or list every step, input, and output', 'Highlight: AI-owned vs human-judgment-required steps'], insight: 'The productivity ceiling of single-task AI use is low. Workflow thinking multiplies impact 5–10× because value compounds across steps, not just at isolated points.', tags: ['Workflow design','Systems thinking','Process mapping'] },
+        { title: 'Build a personal SOP with AI', challenge: 'Pick your single most repeated task. Create a Standard Operating Procedure — a step-by-step guide including exact prompts, verification steps, and output criteria. Make it reusable for anyone, including a future version of yourself.', actions: ['Choose your most repeated task', 'Document: prompt → process → verification → output format', 'Test the SOP by following it exactly once from scratch'], insight: 'SOPs are how organizations scale knowledge. When your AI workflow is documented, it becomes transferable — from you to a teammate, from today to next year.', tags: ['Documentation','Scalability','Knowledge capture'] },
+        { title: 'The multi-model experiment', challenge: 'Take one complex task and submit it to two different AI models. Compare outputs rigorously. What does each do better? Why? Begin developing your personal model selection framework.', actions: ['Choose one complex task in your domain', 'Get complete output from two different AI models', 'Write a 3-sentence comparative analysis with specific evidence'], insight: 'Each frontier model has emergent strengths. Claude tends to excel at nuanced reasoning and long documents; GPT-4 at structured outputs and coding. Knowing which tool to use when is a leverage multiplier.', tags: ['Multi-model literacy','Comparative evaluation','Tool selection'] },
+        { title: 'Build something previously impossible', challenge: 'Use AI to produce one output today that you genuinely could not have produced alone — in quality, depth, or speed. A 10-page research synthesis in 2 hours. A prototype. A 30-slide deck. Ship it.', actions: ['Identify an ambitious output that would normally take days', 'Use AI as full co-creator, not just assistant', 'Ship it — publish, submit, or present it to someone'], insight: 'The breakthrough moment of AI mastery is the first time you produce something impossible without it. That experience permanently rewires your understanding of what is achievable.', tags: ['Novel output','AI co-creation','Ambitious scope'] },
+        { title: 'Design your daily AI ritual', challenge: 'Design a specific, repeatable 15-minute AI ritual that you will run every morning or evening. Specify the tool, the prompt template, the input type, the output format, and exactly how you will use the output.', actions: ['Write the ritual in full — including the complete prompt', 'Run it for the first time today', 'Commit to running it for 14 consecutive days'], insight: 'Ritual beats willpower. The most consistent AI users have embedded AI into fixed time habits. The trigger is time, not task. Consistency at low stakes builds the instinct that transfers to high stakes.', tags: ['Habit design','Ritual','Consistency'] },
+        { title: 'Audit your AI outputs for bias', challenge: 'Take three AI outputs from this week. Actively search for: hidden assumptions, excluded perspectives, framings that seem neutral but carry ideological weight. Rewrite one prompt to explicitly counter a bias you found.', actions: ['Select 3 recent AI outputs for analysis', 'Identify one hidden assumption or excluded perspective in each', 'Rewrite one prompt to produce a more balanced output'], insight: 'LLMs reflect their training data, which reflects the world\'s existing biases. An AI-native thinker interrogates outputs, not just uses them. This is the line between practitioner and tool-user.', tags: ['Bias awareness','Critical thinking','Ethical AI use'] },
+        { title: 'Week 3 reflection — synthesized with AI', challenge: 'Brain-dump your Week 3 learning into an AI conversation. Ask it to help you extract three insight clusters, three habit wins, and three things to improve. Save the output as a permanent note.', actions: ['Brain-dump Week 3 experience to AI without editing yourself', 'Ask: "Synthesize this into insight clusters, wins, and improvements"', 'Save the structured output as a permanent reference note'], insight: 'Reflection synthesized with AI becomes durable knowledge. Reflection alone fades. AI-assisted synthesis creates structured memory you can retrieve, build on, and share.', tags: ['Synthesis','Knowledge management','Reflection'] }
+      ]},
+      { name: 'Week 4 — Compound', sub: 'Integrate, measure, and permanently embed the mindset', days: [
+        { title: 'The 10× output challenge', challenge: 'Identify an area where your output volume is constrained by time. Use AI to produce 10× more than you normally would in one hour. Volume today — you will apply quality judgment after.', actions: ['Name the output type — ideas, drafts, code, summaries', 'Produce 10× your normal volume in 60 minutes', 'Curate the best 20% — note exactly what curation required of you'], insight: 'The real skill in an AI-abundant world is curation and judgment, not generation. 10× more inputs means domain knowledge and taste become the primary differentiator.', tags: ['Volume + curation','Judgment','Abundance mindset'] },
+        { title: 'Document your personal AI stack', challenge: 'Write a clear, shareable description of your current AI toolkit — which tools you use, for what purpose, with a sample prompt for each. This is a living professional document, not a one-time exercise.', actions: ['List every AI tool you use with genuine regularity', 'For each: purpose, sample prompt, and when NOT to use it', 'Share it with one person and ask for their critical feedback'], insight: 'Articulating your AI stack precisely is itself a professional signal. It demonstrates fluency, intentionality, and systems thinking — exactly what Anthropic\'s hiring philosophy screens for.', tags: ['Portfolio building','Communication','AI literacy signal'] },
+        { title: 'Build an AI habit for someone else', challenge: 'Help one person — a classmate, colleague, or family member — build one genuine AI habit. Show them one tool, one use case, one prompt template. Guide them through their first substantive output.', actions: ['Choose one person who has not seriously used AI', 'Run a 30-minute hands-on session with them', 'Document: what clicked immediately, what confused them'], insight: 'Multiplying AI literacy in your network is an ethical act and a professional one simultaneously. The people who teach AI skills are perceived as leaders — and teaching deepens your own mastery.', tags: ['Teaching','Network multiplication','Leadership'] },
+        { title: 'The impossible question challenge', challenge: 'Ask AI a question so complex, nuanced, or multi-domain that you would never have dared ask a human expert. Something you would have spent a week researching. Give it full context and permission to speculate. Then verify the critical claims.', actions: ['Identify your "too embarrassing to ask" or "too hard to research" question', 'Submit it with complete context and explicit permission to be speculative', 'Verify the core claims — rate the output quality honestly'], insight: 'One of AI\'s most underused properties is the elimination of the expert access gap. Any student now has on-demand consultation with the equivalent of a multi-domain expert — if they ask the right questions.', tags: ['Expert access','Ambitious questions','Learning acceleration'] },
+        { title: 'Close the loop — verify your productivity claim', challenge: 'Estimate concretely: how many hours per week has AI given you back over this month? What quality improvements are measurable? Write the evidence, not just the feeling. Be conservative and honest.', actions: ['Estimate weekly hours saved (be conservative, cite evidence)', 'Name 3 measurable quality improvements with specific examples', 'Write one output that objectively would not exist without AI'], insight: 'Productivity claims about AI without measurement are noise. Evidence turns feeling into data — and data is what you present in an interview when asked "how do you use AI in your work?"', tags: ['Measurement','Accountability','Evidence building'] },
+        { title: 'The ethics checkpoint', challenge: 'Review everything you have used AI for this month. Apply five ethical commitments: verify before publishing, disclose AI assistance, protect private data, preserve human judgment in high-stakes decisions, consider downstream impact. Where did you fall short?', actions: ['Review your AI use log for the month', 'Score yourself 1–5 on each ethical commitment', 'Identify one concrete change in how you will use AI going forward'], insight: 'Ethical AI use is not just moral choice — it is professional positioning. Companies are building AI governance frameworks that will become the hiring screen of the next decade.', tags: ['Ethics','Responsible AI','Professional maturity'] },
+        { title: 'Day 30 — Write your AI manifesto', challenge: 'Write a one-page personal AI manifesto: what AI means to your work, how you will use it, what you will not do with it, and what kind of AI-augmented professional you intend to become. No AI assistance on this one.', actions: ['Write 300–500 words without any AI assistance', 'Include: your principles, your tools, your boundaries, your intentions', 'Share it publicly if ready — LinkedIn, Notion, anywhere with accountability'], insight: 'A manifesto is a commitment device. Writing your principles publicly creates accountability and signals your values. Daniela Amodei\'s hiring philosophy is looking for exactly the self-awareness this document requires.', tags: ['Identity','Commitment','Professional signal'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p1',
+    color: '#3B8BD4',
+    title: 'Tool Fluency',
+    subtitle: 'Phase 1 — Fluency',
+    days: 21,
+    desc: 'Map the full AI tool landscape, build genuine deep proficiency in the tools that matter for your domain, and construct your permanent personal AI stack.',
+    quote: { text: '"Knowing which AI tool to use for which task — and why — separates the practitioner from the person who just heard about AI."', attr: 'Paul Roetzer, Marketing AI Institute' },
+    themes: [
+      { name: 'Week 1 — Landscape Mapping', sub: 'Survey, categorize, and first contact', days: [
+        { title: 'The AI tool census', challenge: 'Spend 60 minutes mapping the full AI tool landscape. List every tool you have heard of, then categorize by domain: language/reasoning, code, research, visual, productivity, voice. Identify which categories you have zero experience in.', actions: ['List 20+ AI tools you know exist', 'Categorize them by domain and use case', 'Identify 3 categories you have never tried — mark them as gaps'], insight: 'The AI tool landscape has over 5,000 products as of 2025. Tool selection strategy — knowing what exists and when to reach for each — is itself a high-value professional skill.', tags: ['Landscape mapping','Tool taxonomy','Gap analysis'] },
+        { title: 'Same task, three tools, three outputs', challenge: 'Choose one meaningful task from your work or study. Submit the exact same prompt to three different AI tools. Compare outputs across: accuracy, format, depth, tone, and structure. This is your first comparative benchmark.', actions: ['Choose one real task from your current work', 'Submit identical prompt to 3 different tools', 'Complete a structured comparison across 5 quality dimensions'], insight: 'Tool comparison is a professional skill in itself. The most effective AI practitioners know not just one tool deeply, but have mental benchmarks for tool selection across task types.', tags: ['Comparative evaluation','Benchmarking','Tool selection'] },
+        { title: 'Reverse-engineer a great prompt', challenge: 'Find a remarkable AI output online — in a forum, on X, or on Reddit. Attempt to reconstruct the prompt that produced it. Then test your reconstructed prompt and compare the result to the original output.', actions: ['Find one genuinely impressive AI output in your domain', 'Write the prompt you believe produced it', 'Test your prompt — analyze the gap between your output and the original'], insight: 'Reverse-engineering expert outputs is how expert practitioners learn faster than beginners. The gap between your reconstruction and the original is precisely your skill deficit to close.', tags: ['Reverse engineering','Prompt architecture','Expert patterns'] },
+        { title: 'The context window experiment', challenge: 'Take one complex task. Submit it with minimal context. Then resubmit with rich context — background, constraints, prior work, desired output format. Measure how significantly context improves output quality. Document your findings.', actions: ['Baseline: minimal-context prompt submission', 'Enhanced: maximum-context prompt submission', 'Quantify improvement — what percentage better is the enriched output?'], insight: 'Context is the most underutilized lever in AI prompting. Research consistently shows that context-rich prompts produce outputs 40–60% better by quality measures than context-poor prompts on the same task.', tags: ['Context engineering','Prompt quality','Structured inputs'] },
+        { title: 'Role assignment mastery', challenge: 'Test five different role assignments for the same task: "Act as a senior engineer," "Act as a critical editor," "Act as a junior student," "Act as a venture capitalist," "Act as a skeptic." Map how role frames change output quality and perspective.', actions: ['Choose one task suitable for multiple perspectives', 'Test 5 distinct role assignments on that task', 'Document: which role produced the most useful output and why'], insight: 'Role assignment is one of the most powerful prompt engineering techniques. It activates latent model capabilities by contextualizing the task within a domain-specific performance frame.', tags: ['Role prompting','Perspective activation','Advanced prompting'] },
+        { title: 'The failure taxonomy', challenge: 'Deliberately trigger five distinct types of AI failure: hallucination, circular reasoning, excessive hedging, loss of instruction, and formatting breakdown. Document each failure mode with a reproducible prompt and explain why it occurred.', actions: ['Trigger and document each of the 5 failure modes', 'Write the reproducible prompt for each failure', 'Identify a mitigation strategy for each failure type'], insight: 'Expert AI users have a mental map of failure modes. Knowing how to trigger them means knowing how to avoid them — and knowing when an output has silently failed without flagging it.', tags: ['Failure modes','Quality control','Expert calibration'] },
+        { title: 'Week 1 tool reflection', challenge: 'Review your week. Which tool surprised you most — positively or negatively? Where did your mental model of AI prove wrong? Write a 200-word honest assessment of where your tool knowledge actually stands.', actions: ['Write a 200-word honest self-assessment of tool knowledge', 'Identify 2 tools you want to go deeper on', 'Update your tool-task map with this week\'s learnings'], insight: 'Calibrated self-assessment is a prerequisite for accelerated learning. People who overestimate their fluency stop learning; people who see their gaps precisely know exactly where to invest.', tags: ['Self-assessment','Calibration','Direction-setting'] }
+      ]},
+      { name: 'Week 2 — Deep Proficiency', sub: 'Develop expert-level use of your core tools', days: [
+        { title: 'The 100-prompt sprint', challenge: 'Write and submit 100 prompts in a single day across any combination of tools and tasks. Volume is the goal. Reps build intuition faster than theory. Note which prompts produced your best and worst outputs.', actions: ['Set a timer and commit to 100 prompts — no partial credit', 'Keep a running log of the best 5 and worst 5 outputs', 'Identify the pattern that separates your best prompts from your worst'], insight: 'Just as musicians need thousands of hours of deliberate practice, AI fluency requires volume of reps before pattern recognition activates. There is no shortcut to 100 prompts.', tags: ['Deliberate practice','Volume reps','Pattern recognition'] },
+        { title: 'Advanced prompting patterns lab', challenge: 'Systematically test three advanced prompting patterns: chain-of-thought ("think step by step"), few-shot examples, and structured output specification. Apply each to a real task in your domain and compare to baseline performance.', actions: ['Test chain-of-thought on a reasoning task', 'Test few-shot examples on a format-sensitive task', 'Test structured output spec on a complex multi-part task'], insight: 'Chain-of-thought prompting was formally shown to improve LLM performance on complex reasoning tasks by 20–40% in the original Wei et al. 2022 paper. These are not tricks — they are documented performance techniques.', tags: ['Chain-of-thought','Few-shot learning','Structured outputs'] },
+        { title: 'Code generation depth test', challenge: 'Whether or not you are a programmer, use AI to generate a complete working solution to a real technical problem. Then push it: ask for refactoring, test cases, error handling, documentation, and performance optimization. Track where it degrades.', actions: ['Generate a complete working solution to a real problem', 'Request: refactoring, testing, error handling, documentation', 'Identify exactly where code quality begins to degrade'], insight: 'Code generation is one of AI\'s strongest demonstrated capabilities. Even non-engineers who develop AI code fluency can prototype, automate, and test ideas at a speed that was previously only accessible to full-stack engineers.', tags: ['Code generation','Technical fluency','AI-assisted engineering'] },
+        { title: 'Long document mastery', challenge: 'Submit a document of 5,000+ words to an AI and test its full range of document intelligence: summarization at multiple levels, extraction of key themes, identification of logical gaps, suggestion of improvements, and conversion into different formats.', actions: ['Upload or paste a long document (5,000+ words)', 'Test 5 distinct document intelligence operations', 'Evaluate output quality for each operation type'], insight: 'Long-context document intelligence is one of the most immediately valuable enterprise AI capabilities. Students who master it have a skill that most senior professionals do not yet possess.', tags: ['Document intelligence','Long context','Information architecture'] },
+        { title: 'Multi-turn conversation architecture', challenge: 'Design a multi-turn conversation with AI that builds progressively toward a complex output across at least 8 exchanges. Plan the conversation architecture before starting — what does each exchange accomplish?', actions: ['Plan the conversation architecture in advance — 8+ exchanges', 'Execute the conversation, staying faithful to the plan', 'Evaluate: where did the conversation produce more than a single-prompt approach?'], insight: 'Most AI users treat each prompt as isolated. Expert users architect conversations — each exchange builds on the last, with context accumulating toward an output more sophisticated than any single prompt could produce.', tags: ['Conversation architecture','Multi-turn mastery','Progressive building'] },
+        { title: 'Cross-tool workflow construction', challenge: 'Identify a task that benefits from multiple AI tools used in sequence — for example: Perplexity for research, Claude for synthesis and writing, and an image generator for visualization. Execute the full workflow and document the handoffs.', actions: ['Identify a task suited to a multi-tool sequential workflow', 'Execute the full cross-tool pipeline from start to final output', 'Document each tool\'s role and what it uniquely contributed'], insight: 'The highest-quality AI outputs often come from chained workflows, not single-tool queries. Knowing when to hand off between tools is a meta-skill that multiplies individual tool proficiency.', tags: ['Tool chaining','Workflow sequencing','Multi-tool mastery'] },
+        { title: 'Week 2 reflection — build your capability map', challenge: 'Create a personal capability map: a visual or written summary of what you can now do with AI that you could not do before Week 2. Be specific. This becomes a living document you will update monthly.', actions: ['Write or draw your current AI capability map', 'Compare to your Week 1 audit baseline', 'Identify the 3 capabilities with the most leverage for your specific work'], insight: 'Capability mapping is how elite performers in any field track growth precisely. It prevents the common trap of spending all time on already-mastered skills while neglecting critical gaps.', tags: ['Capability mapping','Growth tracking','Self-awareness'] }
+      ]},
+      { name: 'Week 3 — Stack Building', sub: 'Crystallize your personal tool system', days: [
+        { title: 'Build your personal tool-task matrix', challenge: 'Create a definitive matrix: every AI tool you use on one axis, every task type in your work on the other. Rate each tool for each task type. This becomes your decision framework for every future AI task.', actions: ['List all tools you use and all task types you perform', 'Rate each tool-task combination 1–5', 'Identify: which tool wins for each task type in your domain?'], insight: 'A personal tool-task matrix eliminates the "which tool should I use?" decision overhead permanently. Decision fatigue is real — removing it from routine choices preserves cognitive capacity for things that matter.', tags: ['Decision framework','Tool selection','Cognitive efficiency'] },
+        { title: 'Prompt library version 1.0', challenge: 'Compile your prompt library from everything you have built this phase. Organize by category. Add a title, use case description, and expected output quality for each template. Publish it somewhere accessible — Notion, GitHub, or a local file.', actions: ['Compile all saved prompts from the past 21 days', 'Organize into categories with titles and descriptions', 'Publish to a permanent, searchable location'], insight: 'A structured prompt library is a proprietary professional asset. Unlike most knowledge that depreciates, a good prompt library appreciates — each new high-quality prompt makes the entire library more valuable.', tags: ['Prompt library','Knowledge management','Professional asset'] },
+        { title: 'Build a tool cheat sheet for each core tool', challenge: 'For each of your top 3 tools, create a one-page cheat sheet: best use cases, best prompt patterns, common failure modes, and 3 sample prompts that reliably produce high-quality output. This is a reference card for your future self.', actions: ['Create a cheat sheet for each of your top 3 AI tools', 'Include: use cases, prompt patterns, failure modes, 3 sample prompts', 'Share with one peer — incorporate their feedback'], insight: 'Cheat sheets are not for beginners — they are for practitioners who want to work with precision and speed without relying on memory. The act of writing one forces you to articulate tacit knowledge.', tags: ['Reference cards','Knowledge documentation','Precision use'] },
+        { title: 'The speed benchmark', challenge: 'Measure your current AI-augmented work speed. Pick 3 tasks and time yourself doing each with and without AI assistance. Calculate your actual speed multiplier. Keep this as your permanent baseline measurement.', actions: ['Choose 3 representative tasks from your work', 'Time each task twice: with AI assistance and without', 'Calculate your personal speed multiplier for each task type'], insight: 'Measuring your actual speed multiplier gives you evidence rather than impression. Most people overestimate or underestimate their AI productivity gains until they measure. Measurement also creates motivation.', tags: ['Speed measurement','Productivity quantification','Baseline benchmarking'] },
+        { title: 'Identify your tool switching triggers', challenge: 'Document your personal tool-switching logic: what signals tell you to switch from one AI tool to another? When is Claude the right choice? When is a specialized research tool better? Write explicit decision rules.', actions: ['Write explicit rules for when you switch between tools', 'Test each rule by applying it to 3 recent tasks retrospectively', 'Refine the rules where the test revealed inconsistencies'], insight: 'Expert practitioners have explicit, testable decision rules — not just vague intuitions. Making implicit logic explicit makes it correctable, teachable, and improvable over time.', tags: ['Decision rules','Expert practice','Tool optimization'] },
+        { title: 'Teach a tool to a peer in 30 minutes', challenge: 'Teach your most fluent AI tool to someone who has not used it — in exactly 30 minutes. Aim for their first genuine, useful output by the end of the session. Observe where they get stuck and why.', actions: ['Run a 30-minute teaching session with a real person', 'Ensure they produce one genuinely useful output by the end', 'Document 3 sticking points that your teaching did not anticipate'], insight: 'The sticking points your learner hits reveal the assumptions you have baked into your mental model of the tool. Teaching always reveals the teacher\'s blind spots.', tags: ['Teaching','Expert blind spots','Knowledge transfer'] },
+        { title: 'Phase 1 capstone — write your tool fluency declaration', challenge: 'Write a 300-word declaration of your current AI tool fluency: what tools you have mastered, what you can now produce, and what specific professional advantage this gives you. This is not a brag sheet — it is a calibration document.', actions: ['Write your tool fluency declaration honestly (300 words)', 'Include specific examples of outputs you can now produce', 'Identify the single highest-leverage tool in your current stack'], insight: 'A written declaration is both a measurement artifact and a motivational anchor. Reading it six months from now will show you exactly how far your fluency has compounded.', tags: ['Capstone','Self-documentation','Progress anchoring'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p2',
+    color: '#1D9E75',
+    title: 'Integration',
+    subtitle: 'Phase 2 — Integration',
+    days: 21,
+    desc: 'Embed AI into daily habits so productivity gains compound automatically. Stop using AI occasionally and start thinking with it continuously.',
+    quote: { text: '"The question is no longer whether to use AI. It is whether you have the discipline to build the habits that make AI use effortless and consistent."', attr: 'Based on behavior design research — BJ Fogg, Tiny Habits (2019)' },
+    themes: [
+      { name: 'Week 1 — PAIR Model Practice', sub: 'Master the four-stage workflow framework', days: [
+        { title: 'PAIR model baseline run', challenge: 'Execute the complete PAIR model (Prepare → Augment → Inspect → Refine) on one real task today. Time each stage. Document how long Prepare took vs Augment vs Inspect vs Refine. This is your baseline workflow profile.', actions: ['Choose one real task and execute all 4 PAIR stages', 'Time each stage separately', 'Identify which stage took longest and why'], insight: 'Most AI users spend 90% of their time in Augment and almost no time in Prepare or Inspect. This inversion produces fast but low-quality outputs. The best practitioners invest proportionally in all four stages.', tags: ['PAIR model','Workflow baseline','Time profiling'] },
+        { title: 'The Prepare ritual — master front-loading', challenge: 'Before starting any task with AI today, spend exactly 5 minutes on deliberate Preparation: define the goal precisely, gather all relevant context, specify constraints, and write the output format you expect. Only then prompt.', actions: ['Apply 5-minute preparation to every AI task today (at least 4 tasks)', 'Document: how did preparation change output quality?', 'Identify the preparation step that had the most impact'], insight: 'Front-loading preparation is counterintuitive — it feels like spending time before saving time. But research on task planning consistently shows that preparation time reduces total task time by 25–40%.', tags: ['Preparation discipline','Front-loading','Context quality'] },
+        { title: 'Augment with precision constraints', challenge: 'For every AI task today, add at least three explicit constraints to your prompt: a format constraint, a length constraint, and a tone or perspective constraint. Measure how constraints affect both quality and relevance.', actions: ['Add 3 explicit constraints to every AI prompt today', 'Compare constrained vs unconstrained outputs on one identical task', 'Identify which constraint type had the highest impact on quality'], insight: 'Constraints are not limitations — they are quality levers. The same principle that makes haiku beautiful makes constrained AI prompts better: boundaries force precision, which produces clarity.', tags: ['Constraint engineering','Precision prompting','Quality control'] },
+        { title: 'Inspect with structured rigor', challenge: 'Today, apply a structured inspection protocol to every AI output before using it: accuracy check, logic check, completeness check, and relevance check. Score each on a 1–5 scale. Never use an output you have not inspected.', actions: ['Create your 4-dimension inspection checklist', 'Apply it to every AI output today', 'Track your average inspection scores — identify which check fails most often'], insight: 'Structured inspection protocols are borrowed from engineering quality assurance. Treating AI outputs as engineering artifacts — with formal inspection before deployment — eliminates the most common and costly AI errors.', tags: ['Quality inspection','Structured review','Engineering discipline'] },
+        { title: 'Refine through deliberate iteration', challenge: 'Choose one task today and iterate on the output at least five times. Each iteration must be meaningfully different from the last — not cosmetic tweaks but substantive improvements. Document what each iteration changed and why.', actions: ['Choose one important task and commit to 5 genuine iterations', 'Document specifically what improved in each iteration', 'Identify the iteration that produced the greatest quality jump'], insight: 'Expert AI users do not accept second-best outputs — they iterate with intent. The difference between an amateur and a practitioner is often simply the willingness to go back five more times.', tags: ['Iterative refinement','Quality pursuit','Expert practice'] },
+        { title: 'Full PAIR cycle on a high-stakes task', challenge: 'Apply the complete PAIR model to the highest-stakes task on your plate this week. Do not rush any stage. Allocate real time to Prepare and Inspect. This is a live stress test of the framework.', actions: ['Choose your highest-stakes current task', 'Execute full PAIR with conscious time allocation to each stage', 'Compare the output quality to your pre-PAIR work on similar tasks'], insight: 'A framework is only validated under pressure. Testing PAIR on a real, high-stakes task reveals whether it holds up when motivation matters — and calibrates your confidence in it for future high-value work.', tags: ['High-stakes application','Framework validation','Real-world testing'] },
+        { title: 'Week 1 PAIR reflection', challenge: 'Which PAIR stage is your weakest? Write a specific, actionable improvement plan for that stage — including what you will do differently and how you will measure the improvement.', actions: ['Score yourself on each PAIR stage', 'Write a specific improvement plan for your weakest stage', 'Identify one behavioral change you will make starting tomorrow'], insight: 'Targeted improvement on your weakest stage produces more overall performance gain than continued improvement on your strongest stage. Find the bottleneck — then address it specifically.', tags: ['Bottleneck identification','Targeted improvement','Self-directed development'] }
+      ]},
+      { name: 'Week 2 — Workflow Embedding', sub: 'Build AI into the structure of your work day', days: [
+        { title: 'The morning AI standup', challenge: 'Design and run your first morning AI standup: a 10-minute structured session that generates your prioritized task list, surfaces today\'s key decision, and pre-drafts your most important communication. Run it every day this week.', actions: ['Design the morning standup prompt template', 'Run it for the first time today (10 min max)', 'Assess: what did AI surface that you would have missed?'], insight: 'Morning planning with AI is the highest-ROI AI habit for most knowledge workers. It converts vague intention into structured priority before the day\'s noise begins — and takes 70% less time than manual planning.', tags: ['Morning ritual','Planning automation','Daily structure'] },
+        { title: 'AI-paired deep work session', challenge: 'Schedule a 90-minute deep work session with AI as your active co-pilot — not just for lookup but for ideation, structural critique, and real-time quality check. Alternate between independent thinking and AI consultation every 20 minutes.', actions: ['Schedule and protect 90 minutes of AI-paired deep work', 'Alternate: 20 min independent → 10 min AI consultation, 3 cycles', 'Evaluate: where did AI add most to your independent thinking?'], insight: 'Research on distributed cognition shows that externalizing parts of the reasoning process to AI during deep work can free working memory for higher-order thinking — but only if the structure is deliberate.', tags: ['Deep work','Cognitive partnership','AI-paired thinking'] },
+        { title: 'Evening synthesis ritual', challenge: 'Design and run an evening synthesis ritual: a 10-minute structured AI session that summarizes the day\'s key learnings, captures open loops, and generates three specific tasks for tomorrow. Run it for 5 consecutive days.', actions: ['Design the evening synthesis prompt template', 'Run it for 5 consecutive days this week', 'At end of week: what patterns emerged that you would have missed?'], insight: 'End-of-day synthesis converts experience into explicit memory. Research on spaced repetition shows that brief structured review immediately after work dramatically increases retention and reduces the time needed to get back up to speed the next day.', tags: ['Evening ritual','Learning consolidation','Open loop capture'] },
+        { title: 'The communication workflow', challenge: 'For every written communication today — emails, messages, documentation comments — use AI in some part of the process: drafting, editing, tone-checking, or summarizing for the recipient. Measure the time and quality difference.', actions: ['Apply AI to every written communication today (minimum 6 instances)', 'Measure: average time per communication, before and after', 'Identify which communication type benefits most from AI assistance'], insight: 'Communication is where most knowledge workers spend 30–50% of their time. An optimized AI communication workflow can reclaim 10–15 hours per week — more than almost any other single optimization.', tags: ['Communication workflow','Time reclamation','Writing automation'] },
+        { title: 'The research workflow', challenge: 'Design and execute an AI-augmented research workflow for a real research task: use a research AI for initial discovery, an LLM for synthesis and gap identification, and a second LLM pass for critical analysis. Document the full workflow.', actions: ['Identify a real research task (paper, market analysis, technical investigation)', 'Execute the 3-stage research workflow: discover → synthesize → critique', 'Document the workflow as a reusable SOP for future research'], insight: 'The average knowledge worker spends 2–3 hours per week on information research. An optimized AI research workflow can compress this to 30 minutes while dramatically increasing depth and coverage.', tags: ['Research workflow','Information architecture','Multi-stage AI'] },
+        { title: 'The code and study workflow', challenge: 'Build an AI-augmented study or coding workflow specific to your domain. Whether you are learning a concept or debugging code, design a structured AI-assisted process with defined stages, prompt templates, and quality criteria.', actions: ['Design your domain-specific study or coding workflow', 'Test it on a real current learning or coding challenge', 'Measure: learning speed or debugging speed vs your pre-AI baseline'], insight: 'Domain-specific AI workflows are worth more than generic ones because they incorporate professional context that generic prompts lack. The investment in designing them pays dividends every time you use them.', tags: ['Domain-specific workflow','Study automation','Code velocity'] },
+        { title: 'Week 2 workflow reflection', challenge: 'Audit your AI-integrated workday. Which workflows now run smoothly? Where is there still friction? For each friction point, diagnose: is it a prompt quality issue, a tool selection issue, or a habit consistency issue?', actions: ['Audit all AI workflows you attempted this week', 'Categorize friction by type: prompt, tool, or habit', 'Design a specific fix for your highest-friction workflow'], insight: 'Friction analysis is the engineering mindset applied to personal productivity. Naming the friction precisely — rather than just feeling that "AI isn\'t working" — is the prerequisite to fixing it.', tags: ['Friction analysis','Workflow optimization','Systems debugging'] }
+      ]},
+      { name: 'Week 3 — Daily Ritual Mastery', sub: 'Achieve frictionless, embedded AI use', days: [
+        { title: 'The fully integrated AI day', challenge: 'Today, use AI in every single work activity — not as a substitute for thinking but as a genuine cognitive partner. At the end of the day, write a log of every AI interaction and what it contributed.', actions: ['Use AI in every work activity today — no exceptions', 'Write a log of every AI interaction and its contribution', 'Identify: which interactions added the most value? Which were unnecessary?'], insight: 'The goal is not maximum AI use — it is appropriate, seamless AI use that has become reflexive rather than deliberate. Full-integration days reveal which uses are genuinely valuable vs which are performative.', tags: ['Full integration','Reflexive use','Value assessment'] },
+        { title: 'Measure cognitive load reduction', challenge: 'For three distinct work tasks, measure subjective cognitive load before and after AI integration using a 10-point self-report scale. High cognitive load is the enemy of creative work — AI should be freeing you, not adding overhead.', actions: ['Choose 3 cognitively demanding tasks', 'Rate cognitive load before AI assistance (1–10) and after (1–10)', 'Investigate any task where AI increased rather than decreased cognitive load'], insight: 'Cognitive load theory (Sweller, 1988) establishes that working memory is finite and that reducing extraneous cognitive load directly improves learning and performance. AI should primarily reduce extraneous load — not add to it.', tags: ['Cognitive load','Cognitive psychology','Overhead measurement'] },
+        { title: 'Identify and name your friction points', challenge: 'Make a definitive list of every remaining friction point in your AI workflow: where do you slow down, second-guess yourself, produce poor outputs, or skip AI when you should use it? Name each friction point precisely.', actions: ['List every friction point in your current AI workflow', 'For each: describe when it occurs and its impact on productivity', 'Prioritize the 3 highest-impact friction points for elimination'], insight: 'Naming a problem precisely is 40% of solving it. Most workflow friction is invisible because people accept it as normal. Making it explicit and named creates the cognitive pressure to address it.', tags: ['Friction identification','Systems thinking','Problem naming'] },
+        { title: 'Remove one friction point completely', challenge: 'Take your highest-priority friction point and eliminate it entirely today. This might mean building a better prompt template, switching tools, redesigning the workflow stage, or creating a keyboard shortcut. Document the fix.', actions: ['Select your highest-priority friction point', 'Design and implement a complete solution today', 'Test the fix 5 times — confirm the friction is actually gone'], insight: 'The discipline of removing friction immediately — rather than tolerating it — compounds into enormous long-term productivity gains. Every friction point you accept is a tax on every future use of that workflow.', tags: ['Friction elimination','Workflow repair','Systems maintenance'] },
+        { title: 'The frictionless day', challenge: 'Design and execute a day where every AI interaction feels effortless — pre-loaded context, ready prompt templates, clear workflow stages, no tool-switching overhead. This is the target state you are building toward.', actions: ['Prepare all prompt templates and workflow tools the night before', 'Execute AI interactions with zero setup time today', 'Rate overall frictionlessness 1–10 and identify any remaining sources of friction'], insight: 'Frictionlessness is an aspirational state that reveals which parts of your system are genuinely mature vs which are still underdeveloped. The feeling of flow with AI is not an accident — it is engineered.', tags: ['Flow state','Frictionless use','System maturity'] },
+        { title: 'Document your integrated workflow as a guide', challenge: 'Write a complete guide to your AI-integrated workflow that another person in your field could follow. Include specific tools, prompt templates, workflow stages, and time estimates. This document proves your integration is real.', actions: ['Write a complete AI workflow guide for someone in your field', 'Include all specific tools, prompts, and stage transitions', 'Ask one peer to read it and attempt to follow it — note where it breaks'], insight: 'Documentation converts personal practice into transferable knowledge. The act of writing a guide also reveals which parts of your workflow you only think you have — versus which parts are genuinely mastered and repeatable.', tags: ['Documentation','Knowledge transfer','Workflow validation'] },
+        { title: 'Phase 2 capstone — share your integrated system', challenge: 'Present your AI-integrated workflow to at least one person — a colleague, mentor, or peer group. Explain your tools, your daily rituals, and your productivity metrics. The act of public presentation makes the system real.', actions: ['Present your AI workflow to at least one real person', 'Cover: tools, rituals, productivity metrics, and lessons learned', 'Incorporate their most useful feedback before Phase 3'], insight: 'Public commitment is one of the most powerful behavior change mechanisms identified in behavioral economics. Presenting your system makes it feel final, not provisional — and triggers the accountability needed to actually maintain it.', tags: ['Public commitment','Accountability','Integration validation'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p3',
+    color: '#D97706',
+    title: 'Compound Leverage',
+    subtitle: 'Phase 3 — Leverage',
+    days: 14,
+    desc: 'Stop using AI for individual tasks. Start building systems where AI amplifies your entire workflow. Each system you build frees capacity to build the next one.',
+    quote: { text: '"The people who benefit most from AI are not those who use it the most. They are those who design systems where AI multiplies everything they do."', attr: 'Adapted from Andrew Ng, AI Fund' },
+    themes: [
+      { name: 'Week 1 — System Building', sub: 'Design AI systems that run without you', days: [
+        { title: 'Map your compound leverage opportunities', challenge: 'Identify the 5 highest-leverage automation opportunities in your work — tasks that are frequent, time-consuming, well-defined, and currently done manually. Rank by impact if automated. This is your automation backlog.', actions: ['List your 10 most repeated task types', 'Score each on: frequency, time cost, automation difficulty, impact', 'Rank the top 5 as your automation backlog'], insight: 'The highest-value automation targets are tasks that are both high-frequency and high-time-cost. Even a 30% time saving on a task done 20× per week produces more leverage than a 90% saving on a task done once per month.', tags: ['Leverage identification','Automation backlog','ROI prioritization'] },
+        { title: 'Build your first AI-powered automated workflow', challenge: 'Take your top-ranked automation opportunity and build a real automated workflow — either a Zapier/Make automation, a custom prompt chain, or a script using an AI API. It does not need to be perfect. It needs to run.', actions: ['Build a working automated workflow for your top automation opportunity', 'Test it 5 times to verify consistent output quality', 'Document: setup time, time saved per run, total payback period'], insight: 'A workflow that runs automatically while you sleep is a different order of value from one you execute manually each time. The first automation is always harder than it appears — and reveals what subsequent ones will require.', tags: ['Workflow automation','First automation','Systems building'] },
+        { title: 'The prompt chain architecture', challenge: 'Build a prompt chain — a sequence of 4–6 prompts where each output becomes the input to the next, progressively building toward a complex final output. This is micro-agentic behavior you can build yourself.', actions: ['Design a 4–6 stage prompt chain for a complex task', 'Execute the chain and document what each stage contributes', 'Identify where the chain could be shortened without losing quality'], insight: 'Prompt chaining is the manual precursor to agentic AI. By building chains yourself, you develop the architectural intuition to design AI agents later — and understand exactly where they can go wrong.', tags: ['Prompt chaining','Agentic thinking','Architecture design'] },
+        { title: 'Template system version 2.0', challenge: 'Upgrade your prompt library from a collection of templates into a coherent system — organized by workflow stage, tagged by tool and domain, with quality ratings and last-used dates. Treat it as a professional knowledge base.', actions: ['Reorganize your prompt library into a structured system', 'Add quality ratings and usage context to each template', 'Identify 5 new templates your system is missing — build them'], insight: 'The difference between a prompt collection and a prompt system is structure and metadata. A system is searchable, maintainable, and improvable. A collection is just a list that grows cluttered over time.', tags: ['Knowledge architecture','System design','Prompt library 2.0'] },
+        { title: 'Measure the compounding effect', challenge: 'Calculate your compounding productivity curve. Compare your output volume and quality in Week 1 of Phase 1 vs today. If you have been tracking hours saved, project forward 12 months at your current improvement rate.', actions: ['Pull data from your baseline measurements (Phase 1, Day 14)', 'Calculate: output volume change, quality change, speed change', 'Project 12-month compounding at current improvement rate'], insight: 'Compound interest on productivity works identically to compound interest on money. A 10% monthly improvement in AI-assisted output speed compounds to a 314% improvement in 12 months. Seeing this projection creates motivation.', tags: ['Compounding measurement','12-month projection','Growth modeling'] },
+        { title: 'Identify your next automation', challenge: 'Having built your first automation, identify the second one. The second is always faster than the first — you now have the mental model. Design, build, and test your second workflow automation today.', actions: ['Identify the second-highest automation opportunity from your backlog', 'Build the automation — target under 2 hours to complete', 'Test it and document the payback period'], insight: 'The second automation teaches you something the first cannot: that the skill transfers. With each automation, your "time to build" drops and your "scope of possibility" expands. The learning curve is steep but short.', tags: ['Second automation','Skill transfer','Learning velocity'] },
+        { title: 'Week 1 leverage reflection', challenge: 'Review your first week of system-building. What surprised you about the difficulty or ease of automation? What broke that you did not expect to break? Write a 200-word honest assessment.', actions: ['Write a 200-word honest assessment of your automation week', 'Identify the main technical, workflow, and mindset barriers you encountered', 'Set 2 specific system-building goals for Week 2'], insight: 'System builders who reflect on failures build more resilient systems than those who only document successes. The failures teach you the edge cases — and edge case knowledge is what separates expert system designers from novices.', tags: ['Systems reflection','Failure analysis','Resilience design'] }
+      ]},
+      { name: 'Week 2 — Automation and Agents', sub: 'Scale beyond manual use into automated intelligence', days: [
+        { title: 'API first contact', challenge: 'Make your first direct call to an AI API — Claude, OpenAI, or any LLM API — from a script or a simple application. Write a function that takes a prompt and returns an AI-generated response. Understand the request-response cycle at a technical level.', actions: ['Sign up for an AI API with free tier access', 'Write and successfully run a simple API call in any language', 'Extend it: add a system prompt, test with multiple inputs'], insight: 'Direct API access unlocks an entirely different tier of AI capability. Every consumer-facing AI product is built on the API layer. Understanding this layer transforms you from a tool consumer into a tool builder.', tags: ['API literacy','Developer thinking','Infrastructure access'] },
+        { title: 'Build a simple personal agent', challenge: 'Using Zapier, Make, or a simple script, build a personal AI agent that autonomously completes a recurring task without your involvement: daily summarization, email triage, research updates, or similar. Test it running without you.', actions: ['Design an agent that handles one recurring task autonomously', 'Build it using your preferred tool (Zapier, Make, or script)', 'Run it unattended 3 times and evaluate output consistency'], insight: 'Autonomous AI agents represent the next threshold in AI leverage. A task that runs without you is qualitatively different from a task you run with AI assistance — it gives back time you did not even know you were spending.', tags: ['Agent building','Autonomous workflows','True automation'] },
+        { title: 'Multi-agent workflow design', challenge: 'Design a workflow where two AI agents interact: one generates content, the other reviews and improves it. This can be as simple as two sequential API calls where the second prompt explicitly critiques the first output. Build it and test it.', actions: ['Design a generator-critic two-agent pipeline for a real task', 'Build and test the pipeline on 3 different inputs', 'Measure: does the second-agent critique genuinely improve quality?'], insight: 'Multi-agent workflows are not just more automation — they introduce self-correction into the system. A generator-critic pair mimics the iterative refinement that makes human expert work superior to first drafts.', tags: ['Multi-agent systems','Generator-critic pattern','Self-correcting pipelines'] },
+        { title: 'Measure total hours saved this phase', challenge: 'Conduct a thorough audit of all time saved through every automation and AI system you built in Phase 3. Calculate: hours saved this week, hours saved projected annually, and value generated at your target salary rate.', actions: ['Audit all automations for actual hours saved per week', 'Calculate annual hours saved at current automation state', 'Compute economic value generated at your target hourly rate'], insight: 'Quantifying the economic value of your AI systems is not vanity — it is negotiating leverage. In any professional context, being able to say "my AI workflows save the team X hours per week" is a powerful, concrete, defensible claim.', tags: ['Economic quantification','Hours saved','Negotiation leverage'] },
+        { title: 'Document your automation portfolio', challenge: 'Create a professional-quality document of your complete automation portfolio: every AI workflow and agent you have built, what it does, the tools used, the hours saved per week, and the build time investment. This is a professional artifact.', actions: ['Create a complete automation portfolio document', 'Include: description, tools, hours saved/week, build investment', 'Format it as a professional portfolio artifact — as if showing an employer'], insight: 'An automation portfolio is one of the most compelling professional artifacts a candidate can present. It demonstrates technical capability, systems thinking, and business acumen simultaneously — in a single document.', tags: ['Portfolio documentation','Professional artifact','Career positioning'] },
+        { title: 'The leverage manifesto', challenge: 'Write your Compound Leverage Manifesto: a 400-word declaration of the systems you have built, the leverage they generate, and the philosophy behind your approach to AI system design. This is your Phase 3 capstone document.', actions: ['Write 400 words on your AI leverage philosophy and systems', 'Include: specific systems built, hours generated, principles learned', 'Share with your professional network or a trusted mentor'], insight: 'Writing a manifesto converts a collection of technical experiments into a coherent professional identity. The person who can articulate why they build AI systems — not just how — is operating at the level Anthropic, Deloitte, and JPMorgan are competing to hire.', tags: ['Manifesto writing','Professional identity','Phase capstone'] },
+        { title: 'Phase 3 capstone — demonstrate your leverage to someone', challenge: 'Live-demonstrate your AI leverage to someone in your professional or academic circle. Show them an automation running. Walk them through the hours it saves. Let them experience the compounding effect visually. Observe their reaction.', actions: ['Select someone with professional relevance to your goals', 'Live-demonstrate at least 2 of your automations', 'Document their reaction — what impressed them most?'], insight: 'Live demonstration is the most credible form of proof. Describing AI productivity is unconvincing to skeptics. Showing an automation run in real time converts skeptics to believers — and creates professional referrals.', tags: ['Live demonstration','Proof of capability','Professional persuasion'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p4',
+    color: '#E05C7A',
+    title: 'Creative Mastery',
+    subtitle: 'Phase 4 — Mastery',
+    days: 14,
+    desc: 'Use AI not just to be faster — but to produce work that was previously impossible. This phase is about the ceiling, not the floor.',
+    quote: { text: '"The best AI users are not those who use it most efficiently. They are those who use it to reach for things they could not reach for alone."', attr: 'Based on Anthropic research on creative AI use, 2025' },
+    themes: [
+      { name: 'Week 1 — Impossible Outputs', sub: 'Produce work that could not exist without AI', days: [
+        { title: 'The previously impossible output', challenge: 'Spend the day working on one output that would have been genuinely impossible for you without AI — either due to time, expertise, or scope. Do not be modest. Reach for something you would normally not dare to attempt.', actions: ['Name the output you will produce — be ambitious', 'Execute it fully, using AI at every appropriate stage', 'Evaluate honestly: is this genuinely beyond what you could have done alone?'], insight: 'The threshold of "previously impossible" is the most important concept in this phase. When AI enables work in an entirely new category — not just faster work in the old category — it represents a qualitative shift in capability.', tags: ['Impossible output','Capability expansion','Qualitative shift'] },
+        { title: 'The 10× quality experiment', challenge: 'Take a piece of work you have produced before at your normal quality level. Now produce the same thing again aiming for 10× better quality — using AI for research depth, structural clarity, language precision, and comprehensiveness.', actions: ['Identify a representative piece of your previous work', 'Reproduce it targeting 10× quality with full AI augmentation', 'Have a peer evaluate both versions blind — note their assessment'], insight: '10× quality is not about perfection — it is about operating at a level of depth and polish that was previously reserved for teams, not individuals. AI makes solo outputs competitive with team outputs for the first time in knowledge work history.', tags: ['Quality ceiling','10x quality','Solo to team quality'] },
+        { title: 'Cross-domain synthesis', challenge: 'Produce an output that synthesizes insights from at least three completely different domains you do not specialize in — using AI to source, understand, and integrate expertise you do not personally have. This is a distinctly AI-native capability.', actions: ['Choose a problem that genuinely spans 3+ domains', 'Use AI to surface and synthesize cross-domain insights', 'Evaluate: which synthesized insight is the most novel and valuable?'], insight: 'Cross-domain synthesis was historically possible only for generalist polymaths with decades of broad reading. AI makes it available to anyone — but only those who deliberately try it capture this advantage.', tags: ['Cross-domain synthesis','Generalist leverage','Novel insight generation'] },
+        { title: 'The creative direction prompt', challenge: 'Develop a master creative direction prompt for a project you are working on — one that establishes aesthetic principles, quality standards, voice, and constraints so precisely that AI outputs require minimal editing. This is art direction applied to AI.', actions: ['Write a master creative direction prompt for a current project', 'Test it across 5 different task types within the project', 'Refine it until outputs feel coherent and on-brand with zero editing'], insight: 'Art direction applied to AI prompting is the closest analogy to how creative directors work with human teams. A well-written creative direction brief makes every subsequent AI task faster and higher quality simultaneously.', tags: ['Creative direction','Art direction for AI','Prompt aesthetics'] },
+        { title: 'Multimodal output challenge', challenge: 'Produce a piece of work that combines at least three modalities: written content, visual design, structured data, and/or code. Use AI tools across each modality. The goal is an output that demonstrates AI fluency across multiple creative dimensions.', actions: ['Design an output that spans at least 3 modalities', 'Execute using the best AI tool for each modality', 'Evaluate the coherence of the combined output'], insight: 'Multimodal fluency is one of the rarest and most valuable AI skills in 2025. The ability to orchestrate text, image, data, and code generation toward a single coherent output is an editorial and technical capability simultaneously.', tags: ['Multimodal fluency','Cross-domain orchestration','Creative range'] },
+        { title: 'The 48-hour impossible project', challenge: 'Commit the next 48 hours to building one project that would normally take a team of 3–5 people several weeks. Define it clearly upfront. Use AI at every stage. Ship a version 1.0 at the end of 48 hours.', actions: ['Define the project scope clearly — write it down before starting', 'Execute with AI as primary collaborator for 48 hours', 'Ship version 1.0 to a real audience at the end of 48 hours'], insight: 'The 48-hour impossible project is borrowed from hackathon culture, which has always operated on the principle that creative constraints accelerate output. AI transforms what "one person in 48 hours" is capable of producing permanently.', tags: ['48-hour sprint','Hackathon mentality','Solo team simulation'] },
+        { title: 'Week 1 creative mastery reflection', challenge: 'Review your most ambitious output from this week. Write a process analysis: which AI assistance was most critical, where did your own human judgment contribute the most, and what would you do differently?', actions: ['Write a process analysis of your most ambitious output', 'Identify: where AI contributed most, where you contributed most', 'Define your creative edge — what human quality makes your AI-augmented work uniquely yours?'], insight: 'Understanding where you contributed most to an AI-augmented output is how you identify your irreplaceable human edge. The creative practitioners who thrive long-term are those who know precisely what only they can do.', tags: ['Process analysis','Human contribution','Creative identity'] }
+      ]},
+      { name: 'Week 2 — Portfolio and Identity', sub: 'Build the artifacts that prove mastery', days: [
+        { title: 'Document your AI creative process', challenge: 'Choose your best AI-augmented output from Phase 4 Week 1. Write a transparent behind-the-scenes account of how you produced it: every AI interaction, every human decision, every iteration. Make the invisible process visible.', actions: ['Write the full production process account for your best output', 'Include specific prompts, specific AI contributions, and specific human decisions', 'Share this process document alongside the final output — to one person'], insight: 'Process transparency is the new credibility signal. In an AI-saturated landscape, showing how you created something demonstrates taste, judgment, and intentionality — which the output alone cannot convey.', tags: ['Process transparency','Creative credibility','Documentation'] },
+        { title: 'The showpiece project', challenge: 'Build one definitive showpiece — the best single AI-augmented piece of work you can produce. This is the piece you will show in job interviews, portfolio reviews, and professional introductions. Give it everything you have.', actions: ['Define what your showpiece will be — make it career-relevant', 'Build it over the full day, using every technique from Phases 0–4', 'Have it reviewed by a peer or mentor before considering it complete'], insight: 'Every portfolio needs a showpiece — a single artifact that demonstrates range, quality, and ambition. An AI-augmented showpiece that also shows the process behind it is the strongest possible combination for any 2025–2026 portfolio.', tags: ['Portfolio centerpiece','Career artifact','Best work'] },
+        { title: 'The taste test challenge', challenge: 'Produce a raw AI output and your edited version of the same output side-by-side. Ask three people to rate each on quality without knowing which is which. Measure how much your editing adds. This is your "human value" measurement.', actions: ['Produce one raw AI output and one edited version of the same content', 'Ask 3 people to rate both versions blind on quality', 'Calculate: how much does your editing add to AI raw output?'], insight: 'The taste test measures your human editorial contribution precisely. If your edited version consistently outperforms the raw AI output, you have demonstrated the value you add — and quantified it. This is evidence, not opinion.', tags: ['Human value measurement','Editorial contribution','Quality gap testing'] },
+        { title: 'Peer review your AI-augmented work', challenge: 'Submit three AI-augmented pieces of your work for genuine peer review — from people in your field who do not know how you produced them. Collect structured feedback. Note what they praise and what they critique.', actions: ['Submit 3 AI-augmented pieces for genuine peer review', 'Collect structured feedback using a consistent rating rubric', 'Identify: are the critiques about AI quality or your editorial decisions?'], insight: 'Peer review without disclosure tests the output, not the process. The feedback reveals whether AI-augmented work meets professional standards — and whether critiques are process-related (AI limitations) or judgment-related (your decisions).', tags: ['Peer review','Quality validation','Blind evaluation'] },
+        { title: 'Build a public AI literacy artifact', challenge: 'Create a public artifact that teaches others one concept from your AI mastery journey: a blog post, video script, visual guide, or tutorial. This cements your learning through teaching and creates a professional signal.', actions: ['Choose one concept you now understand deeply from your journey', 'Create a genuinely useful public artifact that teaches it', 'Publish or share it with at least 10 people'], insight: 'Creating public AI literacy artifacts is simultaneously a teaching act, a learning consolidation technique, and a professional positioning strategy. The practitioners who share what they learn become the ones others follow.', tags: ['Public teaching','Knowledge sharing','Thought leadership'] },
+        { title: 'The complete AI portfolio', challenge: 'Compile your complete AI mastery portfolio: your best outputs, your automation portfolio, your tool fluency declaration, your manifesto, and your process documentation. Organize it as a coherent professional artifact.', actions: ['Compile all major artifacts from Phases 0–4', 'Organize into a coherent portfolio with clear narrative', 'Present it as if you were showing it to a hiring manager tomorrow'], insight: 'A portfolio is a curated narrative, not a collection of files. The organizational decisions — what to include, in what order, with what framing — are themselves a demonstration of the judgment that makes you valuable.', tags: ['Portfolio curation','Professional narrative','Journey documentation'] },
+        { title: 'Phase 4 capstone — the creative mastery statement', challenge: 'Write your Creative Mastery Statement: a 400-word description of the AI-augmented practitioner you have become, the quality of work you can now produce, and the human qualities that make your AI-augmented work irreplaceable.', actions: ['Write 400 words on who you have become as an AI-augmented practitioner', 'Be specific: what can you now produce that you could not before?', 'Include the human element: what only you bring to your AI-augmented work?'], insight: 'The Creative Mastery Statement is the capstone document of the entire journey so far. It crystallizes your professional identity at the exact moment when AI fluency is becoming the primary differentiator in knowledge work.', tags: ['Identity statement','Phase capstone','Professional positioning'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p5',
+    color: '#9333EA',
+    title: 'Ethics',
+    subtitle: 'Phase 5 — Ethics',
+    days: 7,
+    desc: 'The most powerful AI practitioners are also the most responsible ones. Ethics is not a constraint — it is the foundation of long-term professional credibility and societal trust.',
+    quote: { text: '"Being responsible AI users means understanding not just what AI can do but what it should do — and having the courage to maintain that distinction under pressure."', attr: 'Dario Amodei, CEO Anthropic — adapted from The Adolescence of Technology, Jan 2026' },
+    themes: [
+      { name: 'Week — Ethical Practice', sub: 'Build ethics into how you work, not just what you say', days: [
+        { title: 'The comprehensive ethics audit', challenge: 'Review every AI interaction from the past week. For each one, evaluate: Did I verify accuracy before sharing? Did I disclose AI assistance appropriately? Did I protect sensitive data? Did I preserve human judgment where it was essential?', actions: ['Review every AI use from the past 7 days', 'Score each against 4 ethical criteria on a 1–5 scale', 'Identify your most significant ethical gap'], insight: 'An ethics audit is not punitive — it is diagnostic. Most ethical failures in AI use are not malicious; they are habitual. Identifying them precisely is the first step to building better habits.', tags: ['Ethics audit','Diagnostic review','Habit diagnosis'] },
+        { title: 'Hallucination hunting — a systematic verification practice', challenge: 'Take 5 AI outputs from the past week that contained specific claims, statistics, or referenced sources. Verify every single claim against primary sources. Document your accuracy score and categorize the failures.', actions: ['Select 5 AI outputs containing specific factual claims', 'Verify every claim against primary sources only', 'Categorize failures: hallucination, outdated info, misattribution, oversimplification'], insight: 'In a 2024 analysis of frontier models, factual errors appeared in approximately 20% of responses involving specific statistics or citations. Building a verification habit eliminates the most serious professional and reputational risk of AI use.', tags: ['Hallucination detection','Verification discipline','Factual integrity'] },
+        { title: 'Bias identification at depth', challenge: 'Select 3 AI outputs from different contexts — one analytical, one creative, one advisory. For each, conduct a deep bias audit: what perspectives are centered, which are absent, what assumptions are baked into the framing, whose worldview does this reflect?', actions: ['Select 3 varied AI outputs for deep bias analysis', 'For each: identify centered perspectives, absent perspectives, baked-in assumptions', 'Rewrite one output to explicitly correct the most significant bias'], insight: 'AI bias operates at multiple levels simultaneously: data bias, framing bias, representation bias, and recency bias. A practitioner who can identify all four — not just the most obvious — is operating at professional ethics standard.', tags: ['Bias layers','Deep bias analysis','Perspective audit'] },
+        { title: 'Build your personal data protection protocol', challenge: 'Design a concrete data protection protocol for your AI use: what categories of information you will never input into AI systems, how you anonymize sensitive data before querying, and how you evaluate the data policies of new AI tools before using them.', actions: ['Define your personal "never input" list for AI systems', 'Design an anonymization procedure for sensitive data', 'Evaluate the data policies of your 3 most-used AI tools against your protocol'], insight: 'Data protection in AI use is not just personal — it is professional and legal. In regulated industries, inputting client data into consumer AI tools without consent is a compliance violation. Building this habit early protects you and others.', tags: ['Data protection','Privacy protocol','Compliance awareness'] },
+        { title: 'The disclosure practice', challenge: 'For every AI-assisted output you share today — professionally or academically — include a clear, proportionate disclosure of AI assistance. Design a disclosure template that works across different contexts. Practice saying it out loud when presenting work.', actions: ['Design an AI disclosure template for each context: academic, professional, public', 'Apply disclosure to every AI-assisted output shared today', 'Practice explaining AI assistance verbally — until it feels natural, not defensive'], insight: 'Disclosure norms are forming right now, in real time, across every industry and institution. The practitioners who establish clear disclosure habits early become the role models that others follow — and avoid the credibility damage that concealment causes.', tags: ['Disclosure norms','Transparency practice','Trust building'] },
+        { title: 'Downstream impact assessment', challenge: 'For your most powerful AI system or workflow, conduct a downstream impact assessment: who benefits from this, who could be harmed, what happens if it produces an error in a high-stakes context, and what safeguards should exist.', actions: ['Select your most powerful AI workflow or automation', 'Map: beneficiaries, potential harm scenarios, error consequences, safeguards needed', 'Implement at least one safeguard that did not previously exist'], insight: 'Downstream impact thinking is the engineering ethics discipline applied to AI systems. Every AI system has downstream effects — the practitioner who maps them explicitly is operating at a standard most engineers never reach.', tags: ['Impact mapping','Safety engineering','Downstream thinking'] },
+        { title: 'Write your ethical AI charter', challenge: 'Write a personal ethical AI charter — your permanent set of commitments for how you will use AI. Include: what you will verify, what you will disclose, what you will protect, where you will preserve human judgment, and what you will never do with AI.', actions: ['Write your 5-commitment personal ethical AI charter', 'Include specific, testable behaviors — not just abstract principles', 'Sign and date it — make it a real commitment, not an aspiration'], insight: 'A written ethical charter is a commitment device that behavioral economists have shown to increase behavior consistency by 30–40%. It also signals to employers, collaborators, and clients exactly the kind of AI practitioner you are.', tags: ['Ethical charter','Commitment device','Professional values'] }
+      ]}
+    ]
+  },
+  {
+    id: 'p6',
+    color: '#059669',
+    title: 'Measurement',
+    subtitle: 'Phase 6 — Measurement',
+    days: 7,
+    desc: 'What gets measured gets mastered. Build a permanent personal measurement system that tracks your AI-augmented productivity, quality, and growth with the precision of a performance scientist.',
+    quote: { text: '"In God we trust. All others must bring data."', attr: 'W. Edwards Deming — applied here to AI productivity claims' },
+    themes: [
+      { name: 'Week — Performance Science', sub: 'Build your personal AI productivity measurement system', days: [
+        { title: 'Build your baseline measurement dashboard', challenge: 'Create a personal AI productivity dashboard in Notion, a spreadsheet, or any tool you will actually maintain. Define your 6 key metrics, create input fields for each, and enter your current baseline measurements for all of them.', actions: ['Choose your measurement tool (Notion, spreadsheet, other)', 'Define and create 6 key metrics with measurement criteria', 'Enter your complete baseline measurements for all 6 metrics'], insight: 'A measurement dashboard is only useful if maintained. Choose the simplest tool you will actually use — a beautiful Notion dashboard abandoned after 3 days is worth less than a plain spreadsheet updated weekly for 12 months.', tags: ['Dashboard design','Baseline measurement','Measurement infrastructure'] },
+        { title: 'Productivity metrics deep-dive', challenge: 'Spend the day measuring your core productivity metrics in granular detail: time-to-first-draft for 3 task types, total tasks completed vs a pre-AI baseline day, and time spent in AI interaction vs productive output. Build a rigorous measurement protocol.', actions: ['Measure time-to-first-draft for 3 different task types', 'Compare total output volume to a pre-AI baseline day', 'Calculate: what % of your day is AI interaction vs direct output?'], insight: 'Granular productivity measurement typically reveals counterintuitive findings — for example, that the tasks where AI saves the most time are not the ones people expect, and that AI interaction overhead is higher than estimated.', tags: ['Productivity metrics','Granular measurement','Time allocation'] },
+        { title: 'Quality metrics system design', challenge: 'Build a repeatable quality measurement system for AI-augmented outputs: a structured peer review rubric, a self-assessment checklist, and an objective quality dimension (accuracy rate, revision rate, stakeholder satisfaction). Test it on 3 recent outputs.', actions: ['Design a quality measurement rubric with 5 scored dimensions', 'Apply it to 3 recent AI-augmented outputs', 'Calculate: what is your average quality score and which dimension scores lowest?'], insight: 'Productivity without quality measurement is incomplete — and can be misleading. High speed with low quality often costs more time in downstream corrections than a slower, higher-quality initial output would have.', tags: ['Quality metrics','Rubric design','Multi-dimensional measurement'] },
+        { title: 'Learning velocity measurement', challenge: 'Measure how fast your AI capability is developing. Compare your prompt quality today to Day 1 of Phase 1 using the same test task. Measure your average iteration count per output now vs Phase 1. Calculate your learning velocity.', actions: ['Submit the same task you used on Phase 1 Day 3 (worst/best prompt)', 'Compare quality gap between worst and best prompt now vs Phase 1', 'Calculate: how many fewer iterations do you need per output today vs Phase 1?'], insight: 'Learning velocity measurement answers the most important question: am I actually getting better, and at what rate? Practitioners who measure learning velocity can predict their own future capability — a rare and valuable form of self-knowledge.', tags: ['Learning velocity','Growth measurement','Capability trajectory'] },
+        { title: 'ROI calculation — the full accounting', challenge: 'Conduct a complete ROI analysis of your entire 114-day AI mastery investment. Total hours invested in the program. Total hours of productivity saved per week going forward. Net ROI over 12 months. Economic value generated at your target professional rate.', actions: ['Calculate total hours invested in all phases of this program', 'Calculate weekly hours saved by all current AI systems and habits', 'Compute 12-month net ROI — hours saved minus hours invested'], insight: 'ROI analysis converts a personal development journey into a business case. Being able to say "I invested X hours and generate Y hours per week in return, with a 12-month payback period of Z weeks" is a uniquely compelling professional narrative.', tags: ['ROI analysis','Investment accounting','Business case building'] },
+        { title: 'Benchmark against Day 1', challenge: 'Return to the very beginning. Complete the same AI Audit task from Phase 0, Day 1. Compare every metric to your original baseline. Write a rigorous before-and-after comparison across productivity, quality, confidence, and capability.', actions: ['Repeat the Phase 0 Day 1 AI Audit completely', 'Compare every measurable dimension to your original baseline', 'Quantify: what is your total transformation across 114 days?'], insight: 'The before-and-after benchmark is the most emotionally compelling measurement you can produce — for yourself and for others. The difference between Day 1 and Day 114 is the evidence of compounding that makes continued investment worthwhile.', tags: ['Before-after benchmark','Transformation measurement','Compounding evidence'] },
+        { title: 'The measurement manifesto — your performance science charter', challenge: 'Write your Measurement Manifesto: a commitment to ongoing measurement of your AI capabilities, specific metrics you will track, frequency of review, and how you will use measurements to direct your continued development. This is your perpetual growth system.', actions: ['Define 6 metrics you will track permanently going forward', 'Specify: measurement frequency, review process, update protocol', 'Write your measurement commitment — including what you will do when metrics plateau'], insight: 'A measurement system without a commitment to act on the data is just record-keeping. The manifesto converts measurement into directed development — and directed development is what the top 1% of any field practice that everyone else does not.', tags: ['Measurement commitment','Perpetual development','Performance science'] }
+      ]}
+    ]
+  }
+];
+
+let state = JSON.parse(localStorage.getItem('aim114') || '{}');
+const TOTAL_DAYS = PHASES.reduce((sum, p) => sum + p.days, 0);
+
+function save() { localStorage.setItem('aim114', JSON.stringify(state)); }
+
+function getDoneCount(phaseId) {
+  return Object.keys(state).filter(k => k.startsWith(phaseId + '-') && state[k]).length;
+}
+
+function getTotalDone() {
+  return Object.values(state).filter(Boolean).length;
+}
+
+function updateStats() {
+  const done = getTotalDone();
+  const pct = Math.round(done / TOTAL_DAYS * 100);
+  document.getElementById('overall-bar').style.width = pct + '%';
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('home-done').textContent = done;
+  document.getElementById('home-pct').textContent = pct + '%';
+
+  PHASES.forEach(p => {
+    const d = getDoneCount(p.id);
+    const navEl = document.getElementById('nav-' + p.id);
+    if (navEl) navEl.textContent = d === p.days ? '✓' : d + '/' + p.days;
+    const fillEl = document.getElementById('pfill-' + p.id);
+    if (fillEl) fillEl.style.width = Math.round(d / p.days * 100) + '%';
+    const labelEl = document.getElementById('plabel-' + p.id);
+    if (labelEl) labelEl.textContent = d + ' / ' + p.days + ' days';
+    const ocfill = document.getElementById('ocfill-' + p.id);
+    if (ocfill) ocfill.style.width = Math.round(d / p.days * 100) + '%';
+    const oclabel = document.getElementById('oclabel-' + p.id);
+    if (oclabel) oclabel.textContent = Math.round(d / p.days * 100) + '%';
+  });
+}
+
+function renderOverview() {
+  const grid = document.getElementById('overview-grid');
+  PHASES.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'overview-card';
+    card.onclick = () => {
+      const btn = document.querySelector(`.phase-nav-item[onclick*="${p.id}"]`);
+      showSection(p.id, btn);
+    };
+    card.innerHTML = `
+      <div class="oc-top">
+        <div class="oc-dot" style="background:${p.color}"></div>
+        <div class="oc-title">${p.subtitle}</div>
+        <div class="oc-days">${p.days} days</div>
+      </div>
+      <div class="oc-desc">${p.desc}</div>
+      <div class="oc-progress">
+        <div class="oc-prog-track"><div class="oc-prog-fill" id="ocfill-${p.id}" style="background:${p.color};width:0%"></div></div>
+        <div class="oc-prog-label" id="oclabel-${p.id}">0%</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderPhase(p) {
+  const section = document.getElementById(p.id);
+  let dayCounter = 0;
+  let html = `
+    <div class="phase-header">
+      <div class="phase-badge" style="background:${p.color}22;color:${p.color}">${p.subtitle}</div>
+      <div class="phase-title">${p.title}</div>
+      <div class="phase-desc">${p.desc}</div>
+      <div class="phase-meta">
+        <span><strong>${p.days}</strong> days</span>
+        <span><strong>${p.themes.length}</strong> week${p.themes.length > 1 ? 's' : ''}</span>
+        <span id="plabel-${p.id}">0 / ${p.days} days</span>
+      </div>
+      <div class="phase-prog-wrap">
+        <div class="phase-prog-track"><div class="phase-prog-fill" id="pfill-${p.id}" style="background:${p.color};width:0%"></div></div>
+      </div>
+    </div>`;
+
+  if (p.quote) {
+    html += `<div class="quote-block" style="border-color:${p.color};margin:1.25rem 3rem 0">
+      <div class="quote-text">${p.quote.text}</div>
+      <div class="quote-attr">${p.quote.attr}</div>
+    </div>`;
+  }
+
+  html += `<div class="weeks-area">`;
+
+  p.themes.forEach((theme, ti) => {
+    html += `<div class="week-block">
+      <div class="week-header">
+        <span class="week-num">${p.themes.length > 1 ? 'Week ' + (ti + 1) : 'Challenges'}</span>
+        <span class="week-theme">${theme.name}</span>
+        <span class="week-sub">${theme.sub}</span>
+      </div>
+      <div class="days-list">`;
+
+    theme.days.forEach((day, di) => {
+      dayCounter++;
+      const dayId = `${p.id}-d${dayCounter}`;
+      const done = !!state[dayId];
+      const tagColor = p.color;
+      html += `
+        <div class="day-card${done ? ' done' : ''}" id="card-${dayId}">
+          <div class="day-card-top" onclick="toggleDay('${dayId}')">
+            <span class="day-num-badge">D${dayCounter.toString().padStart(2,'0')}</span>
+            <span class="day-card-title">${day.title}</span>
+            <span class="day-tags-inline">
+              <span class="tag-mini" style="background:${tagColor}18;color:${tagColor}">${day.tags[0]}</span>
+            </span>
+            <button class="day-check-btn" onclick="toggleDone('${dayId}',event)" title="Mark complete">
+              <svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <svg class="day-expand-icon" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="day-detail">
+            <div class="detail-grid">
+              <div class="detail-block full">
+                <div class="dl-label">The challenge</div>
+                <div class="dl-text">${day.challenge}</div>
+              </div>
+              <div class="detail-block">
+                <div class="dl-label">Today's actions</div>
+                <ul class="dl-list">${day.actions.map(a => `<li>${a}</li>`).join('')}</ul>
+              </div>
+              <div class="detail-block">
+                <div class="dl-label">Why it matters</div>
+                <div class="dl-text">${day.insight}</div>
+              </div>
+            </div>
+            <div class="day-tags-full">${day.tags.map(t => `<span class="tag-full">${t}</span>`).join('')}</div>
+          </div>
+        </div>`;
+    });
+
+    html += `</div>`; // days-list
+
+    // Reflection card
+    if (theme.days.length === 7) {
+      html += `<div class="reflection-card" style="border-left:3px solid ${p.color}22">
+        <h4 style="color:${p.color}">Week ${ti + 1} Reflection</h4>
+        <p>Complete these three reflection questions in writing before moving to the next week:</p>
+        <ul>
+          <li>What was the single most important thing you learned this week?</li>
+          <li>Which challenge felt most uncomfortable — and what does that discomfort signal?</li>
+          <li>What specific habit or system are you taking forward from this week?</li>
+        </ul>
+      </div>`;
+    }
+
+    html += `</div>`; // week-block
+  });
+
+  html += `</div>`; // weeks-area
+  section.innerHTML = html;
+}
+
+function toggleDay(id) {
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('expanded');
+}
+
+function toggleDone(id, e) {
+  e.stopPropagation();
+  state[id] = !state[id];
+  save();
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('done', state[id]);
+  if (!card.classList.contains('done')) {
+    card.classList.remove('expanded');
+  }
+  updateStats();
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.phase-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.phase-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+}
+
+function resetAll() {
+  if (!confirm('Reset all 114 days of progress?')) return;
+  state = {};
+  save();
+  updateStats();
+}
+
+// Initialize
+renderOverview();
+PHASES.forEach(p => renderPhase(p));
+updateStats();
+</script>
+</body>
+</html>
